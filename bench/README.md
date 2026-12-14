@@ -26,7 +26,8 @@ ps -o pid,rss,vsz,command -p $(pgrep -f 'turnserver|turn-rs')
 ```
 
 Pass `-e` to `turnutils_uclient` to exercise TLS once certificates are set
-(coturn only; documented turn-rs gap).
+(coturn and turn-rs both serve `turns:`; coturn additionally supports TCP-peer
+relays and TURN-over-TLS via tcp).
 
 ## What to record per engine
 

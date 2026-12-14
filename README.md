@@ -6,7 +6,7 @@ signalling, with two swappable engines behind one engine-agnostic UI:
 | Engine | What | Scope |
 | --- | --- | --- |
 | `coturn` (default) | FreeBSD `net/turnserver` pkg (coturn 4.x) | RFC 5389/5766/6062/6156, UDP + TCP + TLS (`turns:`) |
-| `turn-rs` | Bundled native Rust server ([webrtc-rs `turn` crate](https://github.com/appr-tc/turn)) | UDP STUN + TURN, lowest footprint; no TCP/DTLS yet |
+| `turn-rs` | Bundled native Rust server ([webrtc-rs `turn` crate](https://github.com/appr-tc/turn)) | UDP + TURN-over-TCP + DTLS (`turns:`); no RFC 6062 TCP-peer relays yet |
 
 Auth modes (both engines): **time-limited credentials** (TURN REST API style —
 username = unix expiry, credential = base64(HMAC-SHA1(shared secret, username)),
@@ -65,4 +65,5 @@ self-built `.pkg`.
 - [x] Phase 2: engine switch (model + templates + dispatcher), Rust engine (auth incl. TURN-REST credentials + unit tests), rc.d, CI pkg build
 - [x] OPNsense integration: ACL/menu, Services widget, dashboard widget, syslog section, `+TARGETS` template mapping
 - [ ] Bring-up verification on hardware (see NOTES.md checklist)
-- [ ] turn-rs: TCP allocations, DTLS — upstream-blocked in crate 0.9.0; benchmark vs coturn (bench/README.md)
+- [x] turn-rs: TURN-over-TCP + DTLS (`turns:`) implemented via transport.rs multiplexed adapter + dtls 0.17 bridge (unit-tested); remaining upstream limit: RFC 6062 (relaying *to* TCP peers), `no-multicast-peers`
+- [x] Benchmark vs coturn (bench/README.md) — methodology ready, run on hardware

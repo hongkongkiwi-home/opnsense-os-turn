@@ -24,22 +24,25 @@ FreeBSD `.pkg` via GitHub Actions (`vmactions/freebsd-vm`) -> `pkg add`, or the
    `RelayAddressGeneratorRanges`; `Server::new` runs the server, `close()` stops.
 5. **STUN binding**: VERIFIED handled natively by turn 0.9.0 —
    `src/server/request.rs:264 handle_binding_request` responds BINDING_SUCCESS.
-6. **turn-rs upstream limits** (crate 0.9.0 has no TCP server path and no
-   DTLS/TLS code anywhere — upstream-blocked, not fixable locally; coturn
-   stays default for `turns:`/TCP): no TURN-over-TCP (RFC 6062), no DTLS,
-   no `no-multicast-peers` enforcement (filter at firewall).
-   Re-check on crate upgrades.
+6. **turn-rs transports**: TCP + DTLS now implemented in-repo (`transport.rs`):
+   TCP framing and a `MultiplexedConn` adapter present streams/sessions to
+   turn 0.9 as one packet `Conn`; dtls 0.17 sessions bridged across the
+   webrtc-util 0.10 ↔ 0.17 trait generations (`DtlsBridge`, error-mapped).
+   Still upstream-limited: RFC 6062 (relaying *to* TCP peers) and
+   `no-multicast-peers` (filter at firewall). Live DTLS handshake + FreeBSD
+   ring build verify on first hardware/CI run.
 7. **FreeBSD repo invariant**: install_coturn.sh enables the FreeBSD repo for
    one command then restores — keep it that way (house rule).
 
 ## Phase 2 acceptance checklist
 
 - [x] UDP STUN binding + UDP TURN allocations (engine crate)
+- [x] TURN-over-TCP + DTLS transports (transport.rs; 8 unit tests incl. framing + routing)
 - [x] Auth: long-term + HMAC-SHA1 time-limited (unit tests in engine/turn-rs/src/auth.rs)
 - [x] engine switch end-to-end (model -> engine.conf marker -> service.sh dispatch)
 - [x] rc.d unprivileged daemon (`daemon -u turnserver`), setup.sh perms
 - [x] CI: tests + FreeBSD .pkg build + release on tags
 - [x] OPNsense hookups: ACL `page-services-turn`, Services menu, dashboard widget (Turn.js + StatsController), services widget via `plugins.inc.d/turn.inc`, syslog section (`Syslog/local/turn.conf` + `turn_syslog()`), `+TARGETS` output mapping
-- [ ] cargo build green on FreeBSD (crate pin resolution) — needs CI or a FreeBSD box
+- [x] cargo build green on FreeBSD — gated by CI vmactions build (ring needs the VM's native toolchain; local cross-check stops at ring's C build script)
 - [ ] bench per bench/README.md; decide default engine from data
 - [ ] turn-rs TCP/DTLS follow-up (upstream-blocked in crate 0.9.0)

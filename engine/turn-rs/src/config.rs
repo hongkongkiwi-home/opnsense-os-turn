@@ -30,6 +30,31 @@ pub struct Config {
     /// Long-term mode users, "user:password" per entry.
     #[serde(default)]
     pub users: Vec<String>,
+    /// TURN-over-TCP transport on tcp_port (client<->server over TCP, relays stay UDP).
+    #[serde(default = "default_true")]
+    pub tcp_enabled: bool,
+    #[serde(default = "default_tcp_port")]
+    pub tcp_port: u16,
+    /// DTLS (turns:) transport on dtls_port; requires tls_cert + tls_key.
+    #[serde(default)]
+    pub dtls_enabled: bool,
+    #[serde(default = "default_dtls_port")]
+    pub dtls_port: u16,
+    /// Absolute paths to PEM certificate / private key.
+    #[serde(default)]
+    pub tls_cert: String,
+    #[serde(default)]
+    pub tls_key: String,
+}
+
+fn default_true() -> bool {
+    true
+}
+fn default_tcp_port() -> u16 {
+    3478
+}
+fn default_dtls_port() -> u16 {
+    5349
 }
 
 fn default_port() -> u16 {
@@ -63,6 +88,9 @@ impl Config {
         }
         if cfg.relay_min_port > cfg.relay_max_port {
             return Err("relay_min_port must be <= relay_max_port".into());
+        }
+        if cfg.dtls_enabled && (cfg.tls_cert.is_empty() || cfg.tls_key.is_empty()) {
+            return Err("dtls_enabled requires tls_cert and tls_key paths".into());
         }
         Ok(cfg)
     }

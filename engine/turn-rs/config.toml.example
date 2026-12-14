@@ -23,3 +23,14 @@ static_auth_secret = "change-me-random-long-string"
 
 # longterm mode: users = ["alice:wonderland", "bob:builder"]
 users = []
+
+# TURN-over-TCP (RFC 5766 transport; relay peers stay UDP). Default: same port.
+tcp_enabled = true
+tcp_port = 3478
+
+# DTLS (turns:). Requires the TLS certificate/key (plugin sets these from the
+# TLS fields when enabled).
+dtls_enabled = false
+dtls_port = 5349
+tls_cert = ""
+tls_key = ""

@@ -3,7 +3,7 @@
         <id>general.engine</id>
         <label>Engine</label>
         <type>dropdown</type>
-        <help>coturn is the stable, RFC-complete engine (UDP + TCP + TLS). turn-rs is the bundled native Rust engine, UDP only, lowest footprint. Switching engines re-renders both configs and restarts the active service.</help>
+        <help>coturn is the stable, RFC-complete engine (UDP + TCP + TLS). turn-rs is the bundled native Rust engine: UDP + TURN-over-TCP + DTLS (turns:); it cannot yet relay *to* TCP peers (RFC 6062). Switching engines re-renders both configs and restarts the active service.</help>
     </field>
     <field>
         <id>general.enabled</id>

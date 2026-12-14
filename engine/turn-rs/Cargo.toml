@@ -9,7 +9,11 @@ description = "Lightweight STUN/TURN server for the os-turn OPNsense plugin"
 # webrtc-rs TURN server crate (https://github.com/appr-tc/turn), pinned by Cargo.lock
 turn = "0.9"
 webrtc-util = { version = "0.10", default-features = false, features = ["conn", "vnet"] }
-tokio = { version = "1", features = ["rt-multi-thread", "macros", "net", "signal"] }
+# dtls 0.17 tracks a newer webrtc-util generation; bridged in transport.rs (DtlsBridge)
+webrtc-util17 = { version = "0.17", default-features = false, features = ["conn"], package = "webrtc-util" }
+dtls = { version = "0.17", features = ["pem"] }
+async-trait = "0.1"
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "net", "signal", "io-util"] }
 serde = { version = "1", features = ["derive"] }
 toml = "0.8"
 hmac = "0.12"

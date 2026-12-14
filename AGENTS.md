@@ -7,7 +7,7 @@
 - **Engine selection:** templates render `engine.conf` marker to `/usr/local/etc/os-turn/engine.conf`; `scripts/service.sh` dispatches start/stop/restart/status to the matching rc.d script. Both engine configs are rendered on every save (`setup.sh`).
 - **Engines:**
   - `coturn` (default): FreeBSD `net/turnserver` pkg, RFC 5389/5766/6062/6156, TCP + TLS. Installed by `scripts/install.sh` -> `install_coturn.sh`.
-  - `turn-rs`: native Rust server (`engine/turn-rs`, webrtc-rs `turn` crate), UDP only (no TCP allocations, no DTLS yet). Bundled as `/usr/local/bin/turn-rs` in release .pkg builds.
+  - `turn-rs`: native Rust server (`engine/turn-rs`, webrtc-rs `turn` crate + dtls crate), UDP + TURN-over-TCP + DTLS (`turns:`). Bundled as `/usr/local/bin/turn-rs` in release .pkg builds. Cannot relay *to* TCP peers (RFC 6062).
 - **Auth:** `secret` mode = TURN REST API style time-limited credentials (username = unix expiry, credential = base64(HMAC-SHA1(secret, username))); minted by your signalling service, verified here. `longterm` = static user list.
 
 ## Commands
