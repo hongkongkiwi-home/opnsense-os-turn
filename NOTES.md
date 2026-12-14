@@ -18,11 +18,10 @@ FreeBSD `.pkg` via GitHub Actions (`vmactions/freebsd-vm`) -> `pkg add`, or the
    `turn-rs.conf` -> `/usr/local/etc/turn-rs.conf`,
    `os-turn/engine.conf` -> `/usr/local/etc/os-turn/engine.conf`.
    Fix `setup.sh` paths if the mapping differs.
-4. **turn crate API pin**: code written against `appr-tc/turn` examples
-   (`ServerConfig`, `ConnConfig`, `RelayAddressGeneratorRange`, `AuthHandler`,
-   `Net::new(None)`). First `cargo build` generates Cargo.lock (the pin); if
-   the published crate drifted, compiler errors land in `engine/turn-rs/src/main.rs`
-   and `auth.rs` only (deliberately isolated).
+4. **turn crate API**: resolved and compiling against published `turn 0.9.0`
+   (webrtc-util 0.10); Cargo.lock generated locally, CI builds `--locked`.
+   AuthHandler = `auth_handle(&self, username, realm, src_addr)`; ranges via
+   `RelayAddressGeneratorRanges`; `Server::new` runs the server, `close()` stops.
 5. **STUN binding**: expected answered natively by the turn crate (the upstream
    example adds no binding code). Verify with `turnutils_stunclient`; if not,
    add a binding responder in main.rs.
