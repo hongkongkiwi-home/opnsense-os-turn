@@ -53,8 +53,15 @@ jobs:
         with:
           usesh: true
           run: |
+            uname -a; rustc --version 2>/dev/null || true
             pkg install -y rust >/dev/null 2>&1 || pkg install -y rust
-            cd engine/turn-rs && cargo build --release --locked 2>/dev/null || cargo build --release
+            rustc --version
+            mkdir -p dist
+            cd engine/turn-rs
+            if ! cargo build --release --locked; then
+              echo "==> locked build failed; retrying with updated lockfile for diagnostics"
+              cargo build --release || exit 1
+            fi
             cp target/release/turn-rs ../../dist/turn-rs
             cd ../.. && sh ./scripts/build-pkg.sh
             ls -lh dist/
