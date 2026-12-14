@@ -1,0 +1,41 @@
+#!/bin/sh
+
+# PROVIDE: os_turn_rs
+# REQUIRE: LOGIN
+# KEYWORD: shutdown
+
+. /etc/rc.subr
+
+name=os_turn_rs
+desc="os-turn native Rust STUN/TURN engine (turn-rs)"
+rcvar=os_turn_rs_enable
+
+load_rc_config $name
+
+: ${os_turn_rs_enable:=NO}
+: ${os_turn_rs_user:=turnserver}
+: ${os_turn_rs_group:=turnserver}
+: ${os_turn_rs_config:=/usr/local/etc/turn-rs.conf}
+
+pidfile=/var/run/os_turn_rs.pid
+command=/usr/sbin/daemon
+procname=/usr/local/bin/turn-rs
+command_args="-S -T ${name} -p ${pidfile} -u ${os_turn_rs_user} -g ${os_turn_rs_group} ${procname} ${os_turn_rs_config}"
+required_files="${os_turn_rs_config}"
+
+start_precmd=os_turn_rs_precmd
+
+os_turn_rs_precmd()
+{
+    if [ ! -x "${procname}" ]; then
+        echo "os-turn: turn-rs binary not installed (use a release .pkg or build engine/turn-rs)" >&2
+        exit 1
+    fi
+    if [ -e "${pidfile}" ]; then
+        chown "${os_turn_rs_user}:${os_turn_rs_group}" "${pidfile}"
+    else
+        install -o "${os_turn_rs_user}" -g "${os_turn_rs_group}" /dev/null "${pidfile}"
+    fi
+}
+
+run_rc_command "$1"

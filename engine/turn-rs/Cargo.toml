@@ -1,0 +1,21 @@
+[package]
+name = "turn-rs"
+version = "0.2.0"
+edition = "2021"
+license = "BSD-2-Clause"
+description = "Lightweight STUN/TURN server for the os-turn OPNsense plugin"
+
+[dependencies]
+# webrtc-rs TURN server crate (https://github.com/appr-tc/turn), pinned by Cargo.lock
+turn = "0.9"
+webrtc-util = { version = "0.10", default-features = false, features = ["conn", "vnet"] }
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "net", "signal"] }
+serde = { version = "1", features = ["derive"] }
+toml = "0.8"
+hmac = "0.12"
+sha1 = "0.10"
+base64 = "0.22"
+
+[[bin]]
+name = "turn-rs"
+path = "src/main.rs"

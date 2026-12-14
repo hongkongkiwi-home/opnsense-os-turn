@@ -1,0 +1,99 @@
+<form>
+    <field>
+        <id>general.engine</id>
+        <label>Engine</label>
+        <type>dropdown</type>
+        <help>coturn is the stable, RFC-complete engine (UDP + TCP + TLS). turn-rs is the bundled native Rust engine, UDP only, lowest footprint. Switching engines re-renders both configs and restarts the active service.</help>
+    </field>
+    <field>
+        <id>general.enabled</id>
+        <label>Enable</label>
+        <type>checkbox</type>
+        <help>Enable the STUN/TURN server service.</help>
+    </field>
+    <field>
+        <id>general.listeningPort</id>
+        <label>STUN/TURN port</label>
+        <type>text</type>
+        <help>Port used for STUN and TURN (UDP and TCP). Default 3478.</help>
+    </field>
+    <field>
+        <id>general.bindIp</id>
+        <label>Bind IP (optional)</label>
+        <type>text</type>
+        <help>Interface IP to bind listening and relay sockets to. Leave empty to listen on all addresses. Use the WAN IP.</help>
+    </field>
+    <field>
+        <id>general.externalIp</id>
+        <label>External IP (optional)</label>
+        <type>text</type>
+        <help>Public IP advertised in relayed candidates. Required when binding to an internal address; leave empty when binding to the WAN IP directly. Update via ddclient hook on dynamic WAN.</help>
+    </field>
+    <field>
+        <id>general.relayMinPort</id>
+        <label>Relay port range start</label>
+        <type>text</type>
+    </field>
+    <field>
+        <id>general.relayMaxPort</id>
+        <label>Relay port range end</label>
+        <type>text</type>
+        <help>Keep the range narrow (a few dozen ports) and open it in the firewall alongside the listen port.</help>
+    </field>
+    <field>
+        <id>general.authMode</id>
+        <label>Authentication mode</label>
+        <type>dropdown</type>
+        <help>Shared secret enables time-limited credentials minted by your signalling service (TURN REST API style). Long-term mode uses a static user list.</help>
+    </field>
+    <field>
+        <id>general.staticAuthSecret</id>
+        <label>Shared secret</label>
+        <type>text</type>
+        <help>Secret used to verify HMAC-SHA1 time-limited credentials (secret mode only).</help>
+    </field>
+    <field>
+        <id>general.realm</id>
+        <label>Realm</label>
+        <type>text</type>
+    </field>
+    <field>
+        <id>general.userList</id>
+        <label>Static users</label>
+        <type>textbox</type>
+        <help>Long-term mode only. One user per line: user:password</help>
+    </field>
+    <field>
+        <id>general.tlsEnabled</id>
+        <label>Enable TURN over TLS</label>
+        <type>checkbox</type>
+    </field>
+    <field>
+        <id>general.tlsPort</id>
+        <label>TLS port</label>
+        <type>text</type>
+        <help>TURN over TLS listen port (turns:). Default 5349.</help>
+    </field>
+    <field>
+        <id>general.tlsCert</id>
+        <label>TLS certificate path</label>
+        <type>text</type>
+        <help>Absolute path to a PEM certificate (e.g. from the ACME Client plugin).</help>
+    </field>
+    <field>
+        <id>general.tlsKey</id>
+        <label>TLS private key path</label>
+        <type>text</type>
+    </field>
+    <field>
+        <id>general.fingerprint</id>
+        <label>Add fingerprint</label>
+        <type>checkbox</type>
+        <help>Append the STUN FINGERPRINT attribute to responses (recommended).</help>
+    </field>
+    <field>
+        <id>general.noMulticastPeers</id>
+        <label>Deny multicast relay targets</label>
+        <type>checkbox</type>
+    </field>
+</form>

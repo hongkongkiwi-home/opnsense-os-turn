@@ -1,0 +1,13 @@
+OPNsense plugin providing an authenticated STUN/TURN relay service for
+WebRTC signalling, backed by the coturn (net/turnserver) FreeBSD port.
+
+The plugin UI speaks generic STUN/TURN settings (listen port, TLS,
+relay port range, external IP, auth mode) and renders them into the
+engine's configuration, keeping the engine swappable (phase 2: native
+Rust server on the webrtc-rs turn crate).
+
+Engine: coturn 4.x via net/turnserver
+Ports:  3478/udp+tcp (STUN/TURN), 5349/tcp (TURN over TLS, optional),
+        configurable UDP relay range (default 49152-49200)
+Auth:   time-limited credentials (RFC-style TURN REST API shared
+        secret) or long-term credentials (RFC 5389)

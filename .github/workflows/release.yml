@@ -1,0 +1,70 @@
+name: Test & Build OPNsense Plugin
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+
+jobs:
+  test-plugin:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository (SHA-256)
+        run: |
+          git init --object-format=sha256 .
+          git remote add origin "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git"
+          git fetch --depth=1 origin "${{ github.sha }}"
+          git checkout --detach FETCH_HEAD
+      - name: PHP syntax checks
+        run: |
+          find src -name '*.php' -print0 | xargs -0 -n1 php -l
+      - name: Shell syntax checks
+        run: |
+          sh -n scripts/*.sh src/opnsense/scripts/OPNsense/Turn/*.sh src/etc/rc.d/os_turn_rs
+      - name: XML & JSON validation
+        run: |
+          python3 - <<'PY'
+          import json, pathlib, xml.etree.ElementTree as ET
+          for p in pathlib.Path("src").rglob("*.xml"):
+              ET.parse(p)
+          json.loads(pathlib.Path("src/opnsense/version/turn").read_text())
+          print("XML/JSON OK")
+          PY
+      - name: Rust engine tests
+        run: |
+          cd engine/turn-rs
+          cargo generate-lockfile --offline 2>/dev/null || cargo generate-lockfile
+          cargo test --locked 2>/dev/null || cargo test
+
+  build-freebsd-pkg:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout repository (SHA-256)
+        run: |
+          git init --object-format=sha256 .
+          git remote add origin "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git"
+          git fetch --depth=1 origin "${{ github.sha }}"
+          git checkout --detach FETCH_HEAD
+      - name: Build turn-rs engine + FreeBSD .pkg
+        uses: vmactions/freebsd-vm@v1
+        with:
+          usesh: true
+          run: |
+            pkg install -y rust >/dev/null 2>&1 || pkg install -y rust
+            cd engine/turn-rs && cargo build --release --locked 2>/dev/null || cargo build --release
+            cp target/release/turn-rs ../../dist/turn-rs
+            cd ../.. && sh ./scripts/build-pkg.sh
+            ls -lh dist/
+      - name: Upload package artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: os-turn-pkg
+          path: dist/*.pkg
+      - name: Publish GitHub Release on tag
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: dist/*.pkg

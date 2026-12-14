@@ -1,0 +1,94 @@
+<model>
+    <mount>/OPNsense/Turn</mount>
+    <version>0.1.0</version>
+    <description>STUN/TURN server settings (engine-agnostic)</description>
+    <items>
+        <general>
+            <engine type="OptionField">
+                <default>coturn</default>
+                <Required>Y</Required>
+                <OptionList>
+                    <coturn>coturn (RFC-complete, TCP + TLS)</coturn>
+                    <rust>turn-rs (native Rust, UDP only)</rust>
+                </OptionList>
+            </engine>
+            <enabled type="BooleanField">
+                <default>0</default>
+                <Required>Y</Required>
+            </enabled>
+            <listeningPort type="IntegerField">
+                <default>3478</default>
+                <MinimumValue>1024</MinimumValue>
+                <MaximumValue>65535</MaximumValue>
+                <Required>Y</Required>
+            </listeningPort>
+            <bindIp type="TextField">
+                <Required>N</Required>
+                <mask>/^\d{1,3}(\.\d{1,3}){3}$/</mask>
+                <ValidationMessage>Bind IP must be an IPv4 address.</ValidationMessage>
+            </bindIp>
+            <externalIp type="TextField">
+                <Required>N</Required>
+                <mask>/^\d{1,3}(\.\d{1,3}){3}$/</mask>
+                <ValidationMessage>External IP must be an IPv4 address.</ValidationMessage>
+            </externalIp>
+            <relayMinPort type="IntegerField">
+                <default>49152</default>
+                <MinimumValue>1024</MinimumValue>
+                <MaximumValue>65535</MaximumValue>
+                <Required>Y</Required>
+            </relayMinPort>
+            <relayMaxPort type="IntegerField">
+                <default>49200</default>
+                <MinimumValue>1024</MinimumValue>
+                <MaximumValue>65535</MaximumValue>
+                <Required>Y</Required>
+            </relayMaxPort>
+            <authMode type="OptionField">
+                <default>secret</default>
+                <Required>Y</Required>
+                <OptionList>
+                    <secret>Shared secret (time-limited credentials)</secret>
+                    <longterm>Long-term credentials (user list)</longterm>
+                </OptionList>
+            </authMode>
+            <staticAuthSecret type="TextField">
+                <Required>N</Required>
+            </staticAuthSecret>
+            <realm type="TextField">
+                <default>turn.local</default>
+                <Required>N</Required>
+            </realm>
+            <userList type="TextareaField">
+                <Required>N</Required>
+                <help>One user per line, format user:password (long-term mode only).</help>
+            </userList>
+            <tlsEnabled type="BooleanField">
+                <default>0</default>
+                <Required>N</Required>
+            </tlsEnabled>
+            <tlsPort type="IntegerField">
+                <default>5349</default>
+                <MinimumValue>1024</MinimumValue>
+                <MaximumValue>65535</MaximumValue>
+                <Required>N</Required>
+            </tlsPort>
+            <tlsCert type="TextField">
+                <Required>N</Required>
+                <help>Absolute path to PEM certificate.</help>
+            </tlsCert>
+            <tlsKey type="TextField">
+                <Required>N</Required>
+                <help>Absolute path to PEM private key.</help>
+            </tlsKey>
+            <fingerprint type="BooleanField">
+                <default>1</default>
+                <Required>N</Required>
+            </fingerprint>
+            <noMulticastPeers type="BooleanField">
+                <default>1</default>
+                <Required>N</Required>
+            </noMulticastPeers>
+        </general>
+    </items>
+</model>

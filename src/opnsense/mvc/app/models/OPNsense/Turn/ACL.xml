@@ -1,0 +1,7 @@
+<acl>
+    <page-turn-general-index>
+        <name>Services: STUN/TURN (General)</name>
+        <pattern>ui/turn/*</pattern>
+        <pattern>api/turn/*</pattern>
+    </page-turn-general-index>
+</acl>

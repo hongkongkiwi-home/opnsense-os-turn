@@ -1,0 +1,25 @@
+# os-turn engine settings, rendered by the plugin (do not edit by hand).
+# Example only — the plugin template writes /usr/local/etc/turn-rs.conf.
+
+listening_port = 3478
+bind_ip = "0.0.0.0"
+
+# Interface IP relay sockets are allocated on (must be a concrete IP).
+relay_ip = "192.168.1.1"
+# Public IP advertised in relayed candidates (WAN IP; empty = relay_ip).
+advertised_ip = "203.0.113.10"
+
+# Keep narrow; open this range in the firewall alongside the listen port.
+relay_min_port = 49152
+relay_max_port = 49200
+
+realm = "turn.local"
+
+# "secret": time-limited credentials (TURN REST API style) — username is the
+#   unix expiry timestamp, credential is base64(HMAC-SHA1(secret, username)).
+# "longterm": static user list below.
+auth_mode = "secret"
+static_auth_secret = "change-me-random-long-string"
+
+# longterm mode: users = ["alice:wonderland", "bob:builder"]
+users = []
