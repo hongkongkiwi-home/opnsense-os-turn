@@ -63,5 +63,6 @@ self-built `.pkg`.
 
 - [x] Phase 1: plugin scaffold, coturn template, configd actions, service widget
 - [x] Phase 2: engine switch (model + templates + dispatcher), Rust engine (auth incl. TURN-REST credentials + unit tests), rc.d, CI pkg build
+- [x] OPNsense integration: ACL/menu, Services widget, dashboard widget, syslog section, `+TARGETS` template mapping
 - [ ] Bring-up verification on hardware (see NOTES.md checklist)
-- [ ] turn-rs: TCP allocations, DTLS; benchmark vs coturn (bench/README.md)
+- [ ] turn-rs: TCP allocations, DTLS — upstream-blocked in crate 0.9.0; benchmark vs coturn (bench/README.md)

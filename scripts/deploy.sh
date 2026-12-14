@@ -35,6 +35,8 @@ if [ -f /usr/local/opnsense/mvc/script/run_migrations.php ]; then
 fi
 if [ -x /usr/local/sbin/configctl ]; then
     /usr/local/sbin/configctl template reload OPNsense/Turn >/dev/null 2>&1 || true
+    /usr/local/sbin/configctl template reload OPNsense/Syslog >/dev/null 2>&1 || true
+    /usr/local/sbin/configctl syslog reload >/dev/null 2>&1 || true
 fi
 if [ -f /usr/local/etc/rc.configure_plugins ]; then
     /usr/local/etc/rc.configure_plugins POST_INSTALL

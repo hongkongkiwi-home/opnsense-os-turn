@@ -1,7 +1,9 @@
 # AGENTS.md — OPNsense STUN/TURN (`os-turn`)
 
 ## Architecture
-- **OPNsense MVC Plugin (`src/opnsense/mvc/`):** PHP 8 + Volt + XML model under `OPNsense\Turn`, RBAC ACL `page-turn-general-index`. The model is **engine-agnostic** (engine, enabled, ports, bind/external IP, relay range, auth mode, realm, users, TLS).
+- **OPNsense MVC Plugin (`src/opnsense/mvc/`):** PHP 8 + Volt + XML model under `OPNsense\Turn`, RBAC ACL `page-services-turn`. The model is **engine-agnostic** (engine, enabled, ports, bind/external IP, relay range, auth mode, realm, users, TLS).
+- **Dashboard widget:** `src/opnsense/www/js/widgets/Turn.js` + `Metadata/Turn.xml`, fed by `Api/StatsController.php` (`/api/turn/service/stats`) — status pill, engine, ports, relay range, realm.
+- **Services + syslog sections:** `src/etc/inc/plugins.inc.d/turn.inc` registers the service (per engine) and the `turn` syslog facility; `templates/OPNsense/Syslog/local/turn.conf` matches `turnserver` and `os_turn_rs` programs.
 - **Engine selection:** templates render `engine.conf` marker to `/usr/local/etc/os-turn/engine.conf`; `scripts/service.sh` dispatches start/stop/restart/status to the matching rc.d script. Both engine configs are rendered on every save (`setup.sh`).
 - **Engines:**
   - `coturn` (default): FreeBSD `net/turnserver` pkg, RFC 5389/5766/6062/6156, TCP + TLS. Installed by `scripts/install.sh` -> `install_coturn.sh`.

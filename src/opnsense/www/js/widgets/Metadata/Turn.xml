@@ -1,0 +1,20 @@
+<metadata>
+    <turn>
+        <filename>Turn.js</filename>
+        <link>/ui/turn/general/index</link>
+        <endpoints>
+            <endpoint>/api/turn/service/stats</endpoint>
+        </endpoints>
+        <translations>
+            <title>STUN/TURN</title>
+            <running>Running</running>
+            <stopped>Stopped</stopped>
+            <disabled>Disabled</disabled>
+            <unavailable>Unavailable</unavailable>
+            <engine>Engine</engine>
+            <ports>Listen Ports</ports>
+            <relay>Relay Range</relay>
+            <realm>Realm</realm>
+        </translations>
+    </turn>
+</metadata>

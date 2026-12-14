@@ -12,22 +12,23 @@ FreeBSD `.pkg` via GitHub Actions (`vmactions/freebsd-vm`) -> `pkg add`, or the
 2. **coturn config path** `/usr/local/etc/turnserver.conf` (pkg-plist) and the
    daemon user `turnserver` — confirmed against the port Makefile (LIB_DEPENDS
    libevent; user comes from the pkg).
-3. **Template output root**: `configctl template reload OPNsense/Turn` renders
-   `templates/OPNsense/Turn/*` relative to its target root — confirm
-   `turnserver.conf` -> `/usr/local/etc/turnserver.conf`,
-   `turn-rs.conf` -> `/usr/local/etc/turn-rs.conf`,
+3. **Template output paths**: now pinned via `+TARGETS`
+   (`templates/OPNsense/Turn/+TARGETS`): `turnserver.conf` ->
+   `/usr/local/etc/turnserver.conf`, `turn-rs.conf` -> `/usr/local/etc/turn-rs.conf`,
    `os-turn/engine.conf` -> `/usr/local/etc/os-turn/engine.conf`.
-   Fix `setup.sh` paths if the mapping differs.
+   Confirm once on hardware that configd honors the mapping after
+   `template reload OPNsense/Turn`.
 4. **turn crate API**: resolved and compiling against published `turn 0.9.0`
    (webrtc-util 0.10); Cargo.lock generated locally, CI builds `--locked`.
    AuthHandler = `auth_handle(&self, username, realm, src_addr)`; ranges via
    `RelayAddressGeneratorRanges`; `Server::new` runs the server, `close()` stops.
-5. **STUN binding**: expected answered natively by the turn crate (the upstream
-   example adds no binding code). Verify with `turnutils_stunclient`; if not,
-   add a binding responder in main.rs.
-6. **turn-rs gaps** (by design, keep coturn default until closed): no TCP
-   allocations (RFC 6062), no DTLS/TLS (`turns:`), no `no-multicast-peers`
-   enforcement (filter at firewall).
+5. **STUN binding**: VERIFIED handled natively by turn 0.9.0 —
+   `src/server/request.rs:264 handle_binding_request` responds BINDING_SUCCESS.
+6. **turn-rs upstream limits** (crate 0.9.0 has no TCP server path and no
+   DTLS/TLS code anywhere — upstream-blocked, not fixable locally; coturn
+   stays default for `turns:`/TCP): no TURN-over-TCP (RFC 6062), no DTLS,
+   no `no-multicast-peers` enforcement (filter at firewall).
+   Re-check on crate upgrades.
 7. **FreeBSD repo invariant**: install_coturn.sh enables the FreeBSD repo for
    one command then restores — keep it that way (house rule).
 
@@ -38,6 +39,7 @@ FreeBSD `.pkg` via GitHub Actions (`vmactions/freebsd-vm`) -> `pkg add`, or the
 - [x] engine switch end-to-end (model -> engine.conf marker -> service.sh dispatch)
 - [x] rc.d unprivileged daemon (`daemon -u turnserver`), setup.sh perms
 - [x] CI: tests + FreeBSD .pkg build + release on tags
+- [x] OPNsense hookups: ACL `page-services-turn`, Services menu, dashboard widget (Turn.js + StatsController), services widget via `plugins.inc.d/turn.inc`, syslog section (`Syslog/local/turn.conf` + `turn_syslog()`), `+TARGETS` output mapping
 - [ ] cargo build green on FreeBSD (crate pin resolution) — needs CI or a FreeBSD box
 - [ ] bench per bench/README.md; decide default engine from data
-- [ ] turn-rs TCP/DTLS follow-up
+- [ ] turn-rs TCP/DTLS follow-up (upstream-blocked in crate 0.9.0)

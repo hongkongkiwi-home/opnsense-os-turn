@@ -1,5 +1,5 @@
 <menu>
     <Services>
-        <Turn VisibleName="STUN/TURN" cssClass="fa fa-exchange" url="/ui/turn/general/index" order="60"/>
+        <Turn VisibleName="STUN/TURN" cssClass="fa fa-exchange fa-fw" url="/ui/turn/general/index" order="60"/>
     </Services>
 </menu>
