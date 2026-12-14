@@ -21,6 +21,7 @@ chmod 0755 "$STAGE/usr/local/etc/rc.d/os_turn_rs" \
            "$STAGE/usr/local/opnsense/scripts/OPNsense/Turn/"* 2>/dev/null || true
 
 if [ -f "$REPO_ROOT/dist/turn-rs" ]; then
+    mkdir -p "$STAGE/usr/local/bin"
     install -m 0755 "$REPO_ROOT/dist/turn-rs" "$STAGE/usr/local/bin/turn-rs"
     echo "==> bundling native Rust engine (dist/turn-rs)"
 fi

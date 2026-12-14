@@ -58,10 +58,9 @@ jobs:
             rustc --version
             mkdir -p dist
             cd engine/turn-rs
-            if ! cargo build --release --locked; then
-              echo "==> locked build failed; retrying with updated lockfile for diagnostics"
-              cargo build --release || exit 1
-            fi
+            # NOTE: no --locked — the macOS-generated lockfile version can be
+            # newer than FreeBSD pkg cargo; the VM has crates.io access.
+            cargo build --release || exit 1
             cp target/release/turn-rs ../../dist/turn-rs
             cd ../.. && sh ./scripts/build-pkg.sh
             ls -lh dist/
