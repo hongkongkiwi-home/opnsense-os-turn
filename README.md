@@ -3,7 +3,7 @@
 [![CI](https://github.com/hongkongkiwi-home/opnsense-os-turn/actions/workflows/release.yml/badge.svg)](https://github.com/hongkongkiwi-home/opnsense-os-turn/actions/workflows/release.yml)
 [![Version](https://img.shields.io/badge/version-0.2.0%20%28unreleased%29-orange)](https://github.com/hongkongkiwi-home/opnsense-os-turn/releases)
 [![OPNsense 25.x](https://img.shields.io/badge/OPNsense-25.x%20%28FreeBSD%2014%29-D94F00)](https://opnsense.org/)
-[![License: BSD-2-Clause](https://img.shields.io/badge/license-BSD--2--Clause-blue)](engine/turn-rs/Cargo.toml)
+[![License: BSD-2-Clause](https://img.shields.io/badge/license-BSD--2--Clause-blue)](LICENSE)
 
 OPNsense plugin providing an authenticated STUN/TURN relay for WebRTC
 signalling, with two swappable engines behind one engine-agnostic UI. Part of

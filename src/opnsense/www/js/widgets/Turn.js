@@ -52,7 +52,7 @@ export default class Turn extends BaseTableWidget {
         const t = this.translations || {};
         let data = null;
         try {
-            data = await this.ajaxCall('/api/turn/service/stats');
+            data = await this.ajaxCall('/api/turn/stats/stats');
         } catch (_e) {
             data = null;
         }

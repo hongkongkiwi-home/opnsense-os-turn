@@ -1,9 +1,9 @@
 <metadata>
     <turn>
         <filename>Turn.js</filename>
-        <link>/ui/turn/general/index</link>
+        <link>/ui/turn/index/index</link>
         <endpoints>
-            <endpoint>/api/turn/service/stats</endpoint>
+            <endpoint>/api/turn/stats/stats</endpoint>
         </endpoints>
         <translations>
             <title>STUN/TURN</title>
