@@ -50,7 +50,9 @@ jobs:
           git checkout --detach FETCH_HEAD
       - name: Build turn-rs engine + FreeBSD .pkg
         uses: vmactions/freebsd-vm@v1
+          # pin ABI: packages must be FreeBSD:14:amd64 for OPNsense 25.x
         with:
+          release: "14.2"
           usesh: true
           run: |
             uname -a; rustc --version 2>/dev/null || true
