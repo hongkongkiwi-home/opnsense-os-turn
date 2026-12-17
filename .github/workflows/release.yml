@@ -21,7 +21,7 @@ jobs:
           find src -name '*.php' -print0 | xargs -0 -n1 php -l
       - name: Shell syntax checks
         run: |
-          sh -n scripts/*.sh src/opnsense/scripts/OPNsense/Turn/*.sh src/etc/rc.d/os_turn_rs
+          for f in scripts/*.sh src/opnsense/scripts/OPNsense/Turn/*.sh src/etc/rc.d/os_turn_rs; do sh -n "$f"; done
       - name: XML & JSON validation
         run: |
           python3 - <<'PY'
@@ -89,5 +89,5 @@ jobs:
           curl -fsSL -X POST \
             -H "Authorization: Bearer $PACKAGES_TOKEN" \
             -H "Accept: application/vnd.github+json" \
-            https://api.github.com/repos/hongkongkiwi-home/opnsense-packages/dispatches \
+            https://api.github.com/repos/hongkongkiwi-opnsense/opnsense-packages/dispatches \
             -d '{"event_type":"pkg-published"}'

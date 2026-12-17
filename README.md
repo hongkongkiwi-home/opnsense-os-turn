@@ -1,13 +1,13 @@
 # os-turn — authenticated STUN/TURN on OPNsense
 
-[![CI](https://github.com/hongkongkiwi-home/opnsense-os-turn/actions/workflows/release.yml/badge.svg)](https://github.com/hongkongkiwi-home/opnsense-os-turn/actions/workflows/release.yml)
-[![Version](https://img.shields.io/badge/version-0.2.0%20%28unreleased%29-orange)](https://github.com/hongkongkiwi-home/opnsense-os-turn/releases)
+[![CI](https://github.com/hongkongkiwi-opnsense/opnsense-os-turn/actions/workflows/release.yml/badge.svg)](https://github.com/hongkongkiwi-opnsense/opnsense-os-turn/actions/workflows/release.yml)
+[![Version](https://img.shields.io/badge/version-0.2.0%20%28unreleased%29-orange)](https://github.com/hongkongkiwi-opnsense/opnsense-os-turn/releases)
 [![OPNsense 25.x](https://img.shields.io/badge/OPNsense-25.x%20%28FreeBSD%2014%29-D94F00)](https://opnsense.org/)
 [![License: BSD-2-Clause](https://img.shields.io/badge/license-BSD--2--Clause-blue)](LICENSE)
 
 OPNsense plugin providing an authenticated STUN/TURN relay for WebRTC
 signalling, with two swappable engines behind one engine-agnostic UI. Part of
-the [`hongkongkiwi-home`](https://github.com/hongkongkiwi-home) OPNsense plugin
+the [`hongkongkiwi-opnsense`](https://github.com/hongkongkiwi-opnsense) OPNsense plugin
 collection.
 
 | Engine | What | Scope |
@@ -31,19 +31,19 @@ which temporarily enables the FreeBSD pkg repo for that single install and
 restores OPNsense's repo config):
 
 ```sh
-fetch -o - https://raw.githubusercontent.com/hongkongkiwi-home/opnsense-os-turn/main/scripts/install.sh | sh
+fetch -o - https://raw.githubusercontent.com/hongkongkiwi-opnsense/opnsense-os-turn/main/scripts/install.sh | sh
 ```
 
 ### Unified `opnsense-packages` repository (once released)
 
 `os-turn` is registered in
-[hongkongkiwi-home/opnsense-packages](https://github.com/hongkongkiwi-home/opnsense-packages),
+[hongkongkiwi-opnsense/opnsense-packages](https://github.com/hongkongkiwi-opnsense/opnsense-packages),
 but **no `v*` `.pkg` release has been tagged yet** (`Makefile` is at `0.2.0`),
 so it is not yet live in the `opnsense-packages` pkg catalog. Once a `v*`
 release is published, bootstrap the repository and install via `pkg`:
 
 ```sh
-fetch -o /tmp/bootstrap.sh https://github.com/hongkongkiwi-home/opnsense-packages/releases/latest/download/bootstrap.sh && sh /tmp/bootstrap.sh
+fetch -o /tmp/bootstrap.sh https://github.com/hongkongkiwi-opnsense/opnsense-packages/releases/latest/download/bootstrap.sh && sh /tmp/bootstrap.sh
 pkg install os-turn
 ```
 
@@ -51,7 +51,7 @@ pkg install os-turn
 
 CI builds a native FreeBSD `FreeBSD:14:amd64` `.pkg` (`os-turn-pkg` artifact on
 every push/PR in [`.github/workflows/release.yml`](.github/workflows/release.yml),
-and attached to [Releases](https://github.com/hongkongkiwi-home/opnsense-os-turn/releases)
+and attached to [Releases](https://github.com/hongkongkiwi-opnsense/opnsense-os-turn/releases)
 once a `v*` tag is pushed). The `.pkg` bundles `/usr/local/bin/turn-rs`:
 
 ```sh
@@ -120,5 +120,5 @@ cd engine/turn-rs && cargo test
 
 ## Related
 
-- [`hongkongkiwi-home/opnsense-packages`](https://github.com/hongkongkiwi-home/opnsense-packages) — unified OPNsense `pkg` repository for this org's plugins
-- [`hongkongkiwi-home`](https://github.com/hongkongkiwi-home) — organization home
+- [`hongkongkiwi-opnsense/opnsense-packages`](https://github.com/hongkongkiwi-opnsense/opnsense-packages) — unified OPNsense `pkg` repository for this org's plugins
+- [`hongkongkiwi-opnsense`](https://github.com/hongkongkiwi-opnsense) — organization home

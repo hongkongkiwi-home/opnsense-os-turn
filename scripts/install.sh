@@ -1,10 +1,10 @@
 #!/bin/sh
 # 1-line installer for os-turn on OPNsense (run as root):
-#   fetch -o - https://raw.githubusercontent.com/hongkongkiwi-home/opnsense-os-turn/main/scripts/install.sh | sh
+#   fetch -o - https://raw.githubusercontent.com/hongkongkiwi-opnsense/opnsense-os-turn/main/scripts/install.sh | sh
 # Installs the plugin files and the coturn engine (net/turnserver).
 set -eu
 
-REPO_URL="${TURN_PLUGIN_REPO_URL:-https://github.com/hongkongkiwi-home/opnsense-os-turn}"
+REPO_URL="${TURN_PLUGIN_REPO_URL:-https://github.com/hongkongkiwi-opnsense/opnsense-os-turn}"
 TMPDIR="$(mktemp -d /tmp/os-turn-install.XXXXXX)"
 trap 'rm -rf "$TMPDIR"' EXIT
 

@@ -4,7 +4,7 @@ PLUGIN_COMMENT=		Authenticated STUN/TURN server for WebRTC signalling (coturn or
 PLUGIN_DEPENDS=		turnserver
 PLUGIN_MAINTAINER=	andy@starship.nexus
 PLUGIN_TIER=		3
-PLUGIN_WWW=		https://github.com/hongkongkiwi-home/opnsense-os-turn
+PLUGIN_WWW=		https://github.com/hongkongkiwi-opnsense/opnsense-os-turn
 PLUGIN_DEVEL=		yes
 
 .include "../../Mk/plugins.mk"
