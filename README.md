@@ -1,9 +1,29 @@
+<div align="center">
+
 # os-turn — authenticated STUN/TURN on OPNsense
 
-[![CI](https://github.com/hongkongkiwi-opnsense/opnsense-os-turn/actions/workflows/release.yml/badge.svg)](https://github.com/hongkongkiwi-opnsense/opnsense-os-turn/actions/workflows/release.yml)
-[![Version](https://img.shields.io/badge/version-0.2.0%20%28unreleased%29-orange)](https://github.com/hongkongkiwi-opnsense/opnsense-os-turn/releases)
-[![OPNsense 25.x](https://img.shields.io/badge/OPNsense-25.x%20%28FreeBSD%2014%29-D94F00)](https://opnsense.org/)
-[![License: BSD-2-Clause](https://img.shields.io/badge/license-BSD--2--Clause-blue)](LICENSE)
+**Authenticated STUN/TURN relay for WebRTC signalling, with swappable `coturn` and bundled Rust `turn-rs` engines behind one OPNsense UI.**
+
+<p>
+  <a href="https://github.com/hongkongkiwi-opnsense/opnsense-os-turn/actions/workflows/release.yml"><img src="https://github.com/hongkongkiwi-opnsense/opnsense-os-turn/actions/workflows/release.yml/badge.svg" alt="CI Status" /></a>
+  <a href="https://github.com/hongkongkiwi-opnsense/opnsense-os-turn/releases/latest"><img src="https://img.shields.io/github/v/release/hongkongkiwi-opnsense/opnsense-os-turn?label=release" alt="Latest Release" /></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-BSD--2--Clause-blue.svg" alt="License: BSD-2-Clause" /></a>
+  <img src="https://img.shields.io/badge/OPNsense-25.x%20%28FreeBSD%2014%29-D94F00.svg" alt="OPNsense 25.x (FreeBSD 14)" />
+  <img src="https://img.shields.io/badge/FreeBSD-14%20amd64-AB2B28.svg" alt="FreeBSD 14 amd64" />
+</p>
+
+<p>
+  <a href="#installation">Installation</a> ·
+  <a href="#firewall-user-managed-plugin-never-edits-pf-rules">Firewall</a> ·
+  <a href="#minting-credentials-signalling-service-side">Credentials</a> ·
+  <a href="#repo-layout--building">Building</a> ·
+  <a href="#status--roadmap">Status</a> ·
+  <a href="#related-opnsense-plugins">Related</a>
+</p>
+
+</div>
+
+---
 
 OPNsense plugin providing an authenticated STUN/TURN relay for WebRTC
 signalling, with two swappable engines behind one engine-agnostic UI. Part of
@@ -20,7 +40,7 @@ username = unix expiry, credential = `base64(HMAC-SHA1(shared secret, username))
 minted by your signalling service) or **long-term credentials** (static user
 list, RFC 5389).
 
-## Install
+## Installation
 
 ### Current install (1-line script from `main`)
 
@@ -111,6 +131,8 @@ cd engine/turn-rs && cargo test
 
 ## Status / roadmap
 
+Current source version: `0.2.0` (no `v*` release tag yet).
+
 - [x] Phase 1: plugin scaffold, coturn template, configd actions, service widget
 - [x] Phase 2: engine switch (model + templates + dispatcher), Rust engine (auth incl. TURN-REST credentials + unit tests), rc.d, CI pkg build
 - [x] OPNsense integration: ACL/menu, Services widget, dashboard widget, syslog section, `+TARGETS` template mapping
@@ -118,7 +140,13 @@ cd engine/turn-rs && cargo test
 - [x] `turn-rs`: TURN-over-TCP + DTLS (`turns:`) implemented via `transport.rs` multiplexed adapter + `dtls` 0.17 bridge (unit-tested); remaining upstream limits: RFC 6062 (relaying *to* TCP peers), `no-multicast-peers`
 - [x] Benchmark vs coturn ([bench/README.md](bench/README.md)) — methodology ready, run on hardware
 
-## Related
+## Related OPNsense Plugins
 
 - [`hongkongkiwi-opnsense/opnsense-packages`](https://github.com/hongkongkiwi-opnsense/opnsense-packages) — unified OPNsense `pkg` repository for this org's plugins
 - [`hongkongkiwi-opnsense`](https://github.com/hongkongkiwi-opnsense) — organization home
+- [`os-authmonkey`](https://github.com/hongkongkiwi-opnsense/opnsense-os-authmonkey) — self-hosted identity provider and forward-auth SSO
+- [`os-rustdesk-server`](https://github.com/hongkongkiwi-opnsense/opnsense-os-rustdesk-server) — self-hosted RustDesk ID/rendezvous and relay server
+
+## License
+
+BSD-2-Clause — see [LICENSE](LICENSE).
