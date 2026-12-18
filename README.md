@@ -5,8 +5,8 @@
 **Authenticated STUN/TURN relay for WebRTC signalling, with swappable `coturn` and bundled Rust `turn-rs` engines behind one OPNsense UI.**
 
 <p>
-  <a href="https://github.com/hongkongkiwi-opnsense/opnsense-os-turn/actions/workflows/release.yml"><img src="https://github.com/hongkongkiwi-opnsense/opnsense-os-turn/actions/workflows/release.yml/badge.svg" alt="CI Status" /></a>
-  <a href="https://github.com/hongkongkiwi-opnsense/opnsense-os-turn/releases/latest"><img src="https://img.shields.io/github/v/release/hongkongkiwi-opnsense/opnsense-os-turn?label=release" alt="Latest Release" /></a>
+  <a href="https://github.com/hongkongkiwi-selfhosted/opnsense-os-turn/actions/workflows/release.yml"><img src="https://github.com/hongkongkiwi-selfhosted/opnsense-os-turn/actions/workflows/release.yml/badge.svg" alt="CI Status" /></a>
+  <a href="https://github.com/hongkongkiwi-selfhosted/opnsense-os-turn/releases/latest"><img src="https://img.shields.io/github/v/release/hongkongkiwi-selfhosted/opnsense-os-turn?label=release" alt="Latest Release" /></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-BSD--2--Clause-blue.svg" alt="License: BSD-2-Clause" /></a>
   <img src="https://img.shields.io/badge/OPNsense-25.x%20%28FreeBSD%2014%29-D94F00.svg" alt="OPNsense 25.x (FreeBSD 14)" />
   <img src="https://img.shields.io/badge/FreeBSD-14%20amd64-AB2B28.svg" alt="FreeBSD 14 amd64" />
@@ -27,7 +27,7 @@
 
 OPNsense plugin providing an authenticated STUN/TURN relay for WebRTC
 signalling, with two swappable engines behind one engine-agnostic UI. Part of
-the [`hongkongkiwi-opnsense`](https://github.com/hongkongkiwi-opnsense) OPNsense plugin
+the [`hongkongkiwi-selfhosted`](https://github.com/hongkongkiwi-selfhosted) OPNsense plugin
 collection.
 
 | Engine | What | Scope |
@@ -51,19 +51,19 @@ which temporarily enables the FreeBSD pkg repo for that single install and
 restores OPNsense's repo config):
 
 ```sh
-fetch -o - https://raw.githubusercontent.com/hongkongkiwi-opnsense/opnsense-os-turn/main/scripts/install.sh | sh
+fetch -o - https://raw.githubusercontent.com/hongkongkiwi-selfhosted/opnsense-os-turn/main/scripts/install.sh | sh
 ```
 
 ### Unified `opnsense-packages` repository (once released)
 
 `os-turn` is registered in
-[hongkongkiwi-opnsense/opnsense-packages](https://github.com/hongkongkiwi-opnsense/opnsense-packages),
+[hongkongkiwi-selfhosted/opnsense-packages](https://github.com/hongkongkiwi-selfhosted/opnsense-packages),
 but **no `v*` `.pkg` release has been tagged yet** (`Makefile` is at `0.2.0`),
 so it is not yet live in the `opnsense-packages` pkg catalog. Once a `v*`
 release is published, bootstrap the repository and install via `pkg`:
 
 ```sh
-fetch -o /tmp/bootstrap.sh https://github.com/hongkongkiwi-opnsense/opnsense-packages/releases/latest/download/bootstrap.sh && sh /tmp/bootstrap.sh
+fetch -o /tmp/bootstrap.sh https://github.com/hongkongkiwi-selfhosted/opnsense-packages/releases/latest/download/bootstrap.sh && sh /tmp/bootstrap.sh
 pkg install os-turn
 ```
 
@@ -71,7 +71,7 @@ pkg install os-turn
 
 CI builds a native FreeBSD `FreeBSD:14:amd64` `.pkg` (`os-turn-pkg` artifact on
 every push/PR in [`.github/workflows/release.yml`](.github/workflows/release.yml),
-and attached to [Releases](https://github.com/hongkongkiwi-opnsense/opnsense-os-turn/releases)
+and attached to [Releases](https://github.com/hongkongkiwi-selfhosted/opnsense-os-turn/releases)
 once a `v*` tag is pushed). The `.pkg` bundles `/usr/local/bin/turn-rs`:
 
 ```sh
@@ -140,12 +140,16 @@ Current source version: `0.2.0` (no `v*` release tag yet).
 - [x] `turn-rs`: TURN-over-TCP + DTLS (`turns:`) implemented via `transport.rs` multiplexed adapter + `dtls` 0.17 bridge (unit-tested); remaining upstream limits: RFC 6062 (relaying *to* TCP peers), `no-multicast-peers`
 - [x] Benchmark vs coturn ([bench/README.md](bench/README.md)) — methodology ready, run on hardware
 
+## TrueNAS / Docker
+
+Also packaged as a TrueNAS SCALE app in [`truenas-packages`](https://github.com/hongkongkiwi-selfhosted/truenas-packages/tree/main/apps/turn), using the upstream `coturn/coturn` image.
+
 ## Related OPNsense Plugins
 
-- [`hongkongkiwi-opnsense/opnsense-packages`](https://github.com/hongkongkiwi-opnsense/opnsense-packages) — unified OPNsense `pkg` repository for this org's plugins
-- [`hongkongkiwi-opnsense`](https://github.com/hongkongkiwi-opnsense) — organization home
-- [`os-authmonkey`](https://github.com/hongkongkiwi-opnsense/opnsense-os-authmonkey) — self-hosted identity provider and forward-auth SSO
-- [`os-rustdesk-server`](https://github.com/hongkongkiwi-opnsense/opnsense-os-rustdesk-server) — self-hosted RustDesk ID/rendezvous and relay server
+- [`hongkongkiwi-selfhosted/opnsense-packages`](https://github.com/hongkongkiwi-selfhosted/opnsense-packages) — unified OPNsense `pkg` repository for this org's plugins
+- [`hongkongkiwi-selfhosted`](https://github.com/hongkongkiwi-selfhosted) — organization home
+- [`os-authmonkey`](https://github.com/hongkongkiwi-selfhosted/opnsense-os-authmonkey) — self-hosted identity provider and forward-auth SSO
+- [`os-rustdesk-server`](https://github.com/hongkongkiwi-selfhosted/opnsense-os-rustdesk-server) — self-hosted RustDesk ID/rendezvous and relay server
 
 ## License
 
